@@ -5,7 +5,7 @@ pages_build_output_dir = "."
 [[d1_databases]]
 binding = "DB"
 database_name = "education-sport-generation"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "1baf159f-095b-4886-b815-5a1b3bdc1c80"
 migrations_dir = "migrations"
 
 [vars]
