@@ -1,5 +1,4 @@
-import { requireAdmin } from "../../_lib/auth.js";
-
+import { requireAdmin } from "../../../_lib/auth.js";
 const json = (data, status = 200) =>
   Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
 
