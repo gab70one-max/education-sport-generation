@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>ადმინისტრირება</title>
+  <style>
+    :root{font-family:system-ui,"Noto Sans Georgian",sans-serif;color:#14213d;background:#f5f7fb}*{box-sizing:border-box}body{margin:0}header{background:#0f1b3d;color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center}header a{color:#fff}main{max-width:900px;margin:32px auto;padding:0 18px}.panel,.post{background:white;border:1px solid #d8dce8;border-radius:14px;padding:20px;margin:16px 0}label{display:block;font-weight:700;margin:14px 0 6px}input,textarea{font:inherit;width:100%;padding:11px;border:1px solid #aeb8ce;border-radius:8px}textarea{min-height:180px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;background:#e8590c;color:#fff}.secondary{background:#e7ebf3;color:#14213d}.danger{background:#9f2d28}.post{display:flex;justify-content:space-between;gap:14px;align-items:start}.post h3{margin:0}.muted{color:#56617e}#status{min-height:1.5em;color:#9f2d28}
+  </style>
+</head>
+<body>
+  <header><strong>ადმინისტრირების პანელი</strong><a href="/">საიტზე დაბრუნება</a></header>
+  <main>
+    <h1>ბლოგის მართვა</h1>
+    <p class="muted">წვდომა დაცულია Cloudflare Access-ით. პოსტების ცვლილებები ინახება საიტის მონაცემთა ბაზაში.</p>
+    <section class="panel" aria-labelledby="formTitle">
+      <h2 id="formTitle">ახალი პოსტი</h2>
+      <form id="postForm">
+        <label for="title">სათაური</label><input id="title" required maxlength="180">
+        <label for="category">კატეგორია</label><input id="category" maxlength="80" value="სტატია">
+        <label for="body">ტექსტი</label><textarea id="body" required></textarea>
+        <div class="row"><button type="submit">შენახვა</button><button type="button" class="secondary" id="cancel" hidden>გაუქმება</button></div>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+    <section aria-labelledby="postsTitle"><h2 id="postsTitle">გამოქვეყნებული პოსტები</h2><div id="posts"></div></section>
+  </main>
+  <script>
+    const form=document.querySelector('#postForm'), list=document.querySelector('#posts'), status=document.querySelector('#status'), cancel=document.querySelector('#cancel');
+    let editing=null;
+    async function api(path='',options={}){const response=await fetch('/api/admin/posts'+path,{...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||`შეცდომა (${response.status})`);return data}
+    function element(tag,text,className){const node=document.createElement(tag);node.textContent=text;if(className)node.className=className;return node}
+    async function load(){try{const posts=await api();list.replaceChildren();if(!posts.length){list.append(element('p','პოსტები ჯერ არ არის.','muted'));return}for(const post of posts){const card=element('article','','post'),content=element('div',''),heading=element('h3',post.title),meta=element('p',post.category,'muted'),actions=element('div','','row'),edit=element('button','რედაქტირება','secondary'),remove=element('button','წაშლა','danger');edit.type=remove.type='button';edit.onclick=()=>{editing=post.id;document.querySelector('#title').value=post.title;document.querySelector('#category').value=post.category;document.querySelector('#body').value=post.body;document.querySelector('#formTitle').textContent='პოსტის რედაქტირება';cancel.hidden=false;window.scrollTo({top:0,behavior:'smooth'})};remove.onclick=async()=>{if(!confirm('წავშალო ეს პოსტი?'))return;try{await api('/'+encodeURIComponent(post.id),{method:'DELETE'});await load()}catch(error){status.textContent=error.message}};content.append(heading,meta,element('p',post.body.slice(0,220)+(post.body.length>220?'…':'')));actions.append(edit,remove);card.append(content,actions);list.append(card)}}catch(error){status.textContent=error.message+' — დარწმუნდით, რომ Access და მონაცემთა ბაზა გამართულია.'}}
+    form.addEventListener('submit',async event=>{event.preventDefault();status.textContent='';const payload={title:document.querySelector('#title').value,category:document.querySelector('#category').value,body:document.querySelector('#body').value};try{await api(editing?'/'+encodeURIComponent(editing):'',{method:editing?'PUT':'POST',body:JSON.stringify(payload)});form.reset();document.querySelector('#category').value='სტატია';editing=null;cancel.hidden=true;document.querySelector('#formTitle').textContent='ახალი პოსტი';status.textContent='შენახულია.';await load()}catch(error){status.textContent=error.message}});
+    cancel.onclick=()=>{editing=null;form.reset();document.querySelector('#category').value='სტატია';cancel.hidden=true;document.querySelector('#formTitle').textContent='ახალი პოსტი';status.textContent=''};
+    load();
+  </script>
+</body>
+</html>

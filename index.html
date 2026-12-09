@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>განათლება სპორტი და თაობა</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8fb;--ink:#0f1b3d;--navy:#0f1b3d;--navy-ink:#fff;--orange:#e8590c;--orange-ink:#fff;--card:#fff;--line:#d8dce8;--muted:#4a557a;--ok:#1b7a3d;--bad:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1228;--ink:#eef1fa;--card:#131f3f;--line:#2a3a68;--muted:#aab4d4;--navy:#060c1e;--orange:#ff7a2e;--orange-ink:#1a0d00;--ok:#6fdc97;--bad:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1228;--ink:#eef1fa;--card:#131f3f;--line:#2a3a68;--muted:#aab4d4;--navy:#060c1e;--orange:#ff7a2e;--orange-ink:#1a0d00;--ok:#6fdc97;--bad:#ff8a80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.7 "Noto Sans Georgian",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{background:var(--navy);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
+.brand{font-weight:800;text-decoration:none;font-size:1rem;line-height:1.3}
+nav ul{display:none;list-style:none;margin:0;padding:0}
+nav.open ul{display:block;position:absolute;left:0;right:0;top:100%;background:var(--navy);padding:8px 20px 16px}
+nav a{display:block;padding:10px 0;text-decoration:none;font-weight:600}
+nav a[aria-current]{color:var(--orange)}
+#menuBtn{background:none;border:2px solid #fff;color:#fff;border-radius:8px;font:inherit;font-weight:600;padding:4px 14px;cursor:pointer}
+@media(min-width:860px){#menuBtn{display:none}nav ul{display:flex!important;gap:18px;position:static!important;padding:0!important}nav a{font-size:.95rem;padding:0}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:10}
+.hero{background:var(--navy);color:#fff;padding:56px 0 72px;position:relative;overflow:hidden}
+.hero svg{position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:min(520px,90vw);opacity:.22}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(2rem,7vw,3.6rem);line-height:1.15;font-weight:800;margin:0 0 16px;max-width:14em}
+.hero p{max-width:34em;margin:0 0 28px;color:#dbe1f5}
+.btn{display:inline-block;background:var(--orange);color:var(--orange-ink);font-weight:800;text-decoration:none;padding:12px 24px;border-radius:999px;border:0;font-family:inherit;font-size:1rem;cursor:pointer}
+.btn.alt{background:transparent;color:inherit;border:2px solid currentColor;margin-left:8px}
+section{padding:56px 0}
+h2{font-size:1.7rem;margin:0 0 8px;line-height:1.3}
+.sub{color:var(--muted);margin:0 0 28px}
+.posts{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.post{background:var(--card);border-left:6px solid var(--orange);padding:18px 20px;border-radius:4px 14px 14px 4px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.post h3{margin:0 0 6px;font-size:1.15rem;line-height:1.4}
+.post small{color:var(--muted)}
+.tag{font-size:.8rem;font-weight:600;color:var(--orange)}
+.sample{font-size:.8rem;color:var(--muted)}
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;max-width:640px}
+.quiz h3{margin:0 0 14px;font-size:1.2rem;line-height:1.5}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:12px 16px;margin:8px 0;cursor:pointer}
+.opt:hover{border-color:var(--orange)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--card))}
+#expl{margin:14px 0 0;min-height:1.7em}
+footer{background:var(--navy);color:#cfd6ee;padding:32px 0;font-size:.95rem}
+footer a{color:#fff}.list{max-width:42em;padding-left:1.2em}#langBtn{padding:4px 14px;font-size:.9rem}#blog .post{cursor:pointer}dialog{max-width:560px;width:calc(100% - 32px);border:0;border-radius:16px;padding:24px;background:var(--card);color:var(--ink)}dialog::backdrop{background:rgba(6,12,30,.7)}.quiz .btn{margin:12px 8px 0 0}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="brand" href="#top">განათლება სპორტი და თაობა</a>
+  <nav id="nav" aria-label="მთავარი მენიუ">
+   <button id="menuBtn" aria-expanded="false" aria-controls="menuList">☰ მენიუ</button>
+   <ul id="menuList">
+    <li><a href="#top" aria-current="page">მთავარი</a></li>
+    <li><a href="#about">ჩემ შესახებ</a></li>
+    <li><a href="#blog">ბლოგი</a></li>
+    <li><a href="#quiz">ტესტები</a></li>
+    <li><a href="#contact">კონტაქტი</a></li>
+   </ul>
+  </nav><button id="langBtn" class="btn" aria-label="English / ქართული">EN</button>
+ </div>
+</header>
+
+<main id="top">
+<div class="hero">
+ <svg viewBox="0 0 400 260" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><rect x="10" y="10" width="380" height="240" rx="6"/><line x1="200" y1="10" x2="200" y2="250"/><circle cx="200" cy="130" r="48"/><rect x="10" y="80" width="62" height="100"/><rect x="328" y="80" width="62" height="100"/></svg>
+ <div class="wrap">
+  <h1>მოძრაობა ბავშვობიდან ცხოვრების წესამდე</h1>
+  <p>გამარჯობა, მე გაბრიელი ვარ, ფიზიკური აღზრდისა და სპორტის მასწავლებელი. აქ ნახავ ჩემს გაკვეთილებს, სტატიებს და ტესტებს, რომლებითაც ცოდნას გამოსცდი.</p>
+  <a class="btn" href="#quiz">სცადე ტესტი</a><a class="btn alt" href="#blog">წაიკითხე ბლოგი</a>
+ </div>
+</div>
+
+<section id="blog"><div class="wrap">
+ <h2>ბოლო პოსტები</h2>
+ <p class="sub">სანიმუშო სათაურები. ნამდვილ პოსტებს შენი ტექსტის მიხედვით დავამატებთ.</p>
+ <div class="posts">
+  <article class="post"><span class="tag">მეთოდიკა</span><h3>როგორ ავარჩიოთ გახურების სავარჯიშოები ყველა კლასისთვის</h3><small>სანიმუშო, გადაამოწმე</small></article>
+  <article class="post"><span class="tag">ჯანმრთელობა</span><h3>რატომ არის მნიშვნელოვანი ყოველდღიური მოძრაობა სკოლის ასაკში</h3><small>სანიმუშო, გადაამოწმე</small></article>
+  <article class="post"><span class="tag">სიახლეები</span><h3>სკოლის სპორტული დღე: როგორ მოვემზადოთ</h3><small>სანიმუშო, გადაამოწმე</small></article>
+ </div><div id="managedPosts" class="posts" aria-live="polite"></div>
+</div></section>
+
+<section id="quiz" style="background:color-mix(in srgb,var(--orange) 8%,var(--bg))"><div class="wrap">
+ <h2>მინი-ტესტი</h2>
+ <p class="sub">აირჩიე პასუხი და მაშინვე ნახავ ახსნას. სანიმუშო კითხვა, გადაამოწმე.</p>
+ <div class="quiz" id="quizBox">
+  <h3>რატომ ვიწყებთ ვარჯიშს გახურებით?</h3>
+  <button class="opt" data-ok="0">რომ დრო გავიდეს</button>
+  <button class="opt" data-ok="1">რომ კუნთები მოვამზადოთ დატვირთვისთვის და ტრავმის რისკი შევამციროთ</button>
+  <button class="opt" data-ok="0">რომ გავიღლებოთ</button>
+  <p id="expl" role="status" aria-live="polite"></p>
+  <button class="btn" id="again" hidden>თავიდან ცდა</button>
+ </div>
+</div></section>
+
+<section id="about"><div class="wrap"><h2>ჩემ შესახებ</h2><p class="sub">გამარჯობა! მე გაბრიელი ვარ, ფიზიკური აღზრდისა და სპორტის მასწავლებელი 1-დან მე-12 კლასამდე. ჩემი მიზანია, მოსწავლეებს მოძრაობა შეუყვარდეთ.</p></div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+ <strong>კონტაქტი</strong><br>
+ ელფოსტა: <a href="mailto:gab70one@gmail.com">gab70one@gmail.com</a><br>Facebook: <a href="https://www.facebook.com/gabriel.qurasbediani" target="_blank" rel="noopener">ჩემი Facebook გვერდი</a><br>
+ © განათლება სპორტი და თაობა
+</div></footer>
+
+<script>
+var nav=document.getElementById('nav'),btn=document.getElementById('menuBtn');
+btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+document.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded',false)})});
+var opts=document.querySelectorAll('.opt'),ex=document.getElementById('expl'),again=document.getElementById('again'),done=false;
+opts.forEach(function(o){o.addEventListener('click',function(){
+ if(done)return;done=true;
+ var good=o.dataset.ok==='1';
+ opts.forEach(function(x){if(x.dataset.ok==='1')x.classList.add('ok')});
+ if(!good)o.classList.add('bad');
+ ex.textContent=(good?'სწორია! ':'არასწორია. ')+'გახურება სისხლის მიმოქცევას აჩქარებს და კუნთებს ამზადებს, ამიტომ დატვირთვისას ტრავმის რისკი მცირდება.';
+ again.hidden=false;
+})});
+again.addEventListener('click',function(){done=false;opts.forEach(function(x){x.classList.remove('ok','bad')});ex.textContent='';again.hidden=true});
+var D={"მთავარი":"Home","ჩემ შესახებ":"About me","ბლოგი":"Blog","ნამუშევრები":"Works","რესურსები":"Resources","ტესტები":"Tests","კონტაქტი":"Contact","☰ მენიუ":"☰ Menu","მოძრაობა ბავშვობიდან ცხოვრების წესამდე":"Movement from childhood to a lifestyle","სცადე ტესტი":"Try the test","წაიკითხე ბლოგი":"Read the blog","ბოლო პოსტები":"Latest posts","მინი-ტესტი":"Mini test"};
+var en=false;
+document.getElementById('langBtn').addEventListener('click',function(){
+ en=!en;document.documentElement.lang=en?'en':'ka';this.textContent=en?'ქარ':'EN';
+ document.querySelectorAll('a,h1,h2,strong,#menuBtn,.hero .btn').forEach(function(e){
+  if(e.children.length)return;
+  if(!e.dataset.ka)e.dataset.ka=e.textContent;
+  e.textContent=(en&&D[e.dataset.ka])?D[e.dataset.ka]:e.dataset.ka;
+ });
+});
+(function(){
+var P=["სანიმუშო ტექსტი. გახურება უნდა იყოს მარტივი და მოსწავლის ასაკის შესაფერისი: ჯერ მსუბუქი სირბილი, შემდეგ სახსრების მოძრაობა და ბოლოს რამდენიმე დინამიური სავარჯიშო. ნამდვილ ტექსტს შენ მომაწვდი და ჩავანაცვლებ.","სანიმუშო ტექსტი. რეგულარული მოძრაობა მოსწავლეს ყურადღებასა და განწყობაში ეხმარება. ამ პოსტში შეგიძლია დაწერო, როგორ აქცევ გაკვეთილს საინტერესოდ.","სანიმუშო ტექსტი. სპორტულ დღემდე მნიშვნელოვანია გეგმა: თარიღი, თამაშები, გუნდები და უსაფრთხოების წესები. აქ შენი რეალური გეგმა დაიწერება."];
+var dg=document.createElement('dialog');dg.innerHTML='<h3 id="dh"></h3><p id="dp"></p><button class="btn" id="dc">დახურვა</button>';document.body.appendChild(dg);
+document.getElementById('dc').onclick=function(){dg.close()};
+document.querySelectorAll('#blog .post').forEach(function(p,i){p.tabIndex=0;p.setAttribute('role','button');
+var o=function(){document.getElementById('dh').textContent=p.querySelector('h3').textContent;document.getElementById('dp').textContent=P[i]||'';dg.showModal()};
+p.onclick=o;p.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();o()}}});
+var T=[{t:"გახურება და ვარჯიში",q:[{q:"რატომ ვიწყებთ ვარჯიშს გახურებით?",o:["რომ დრო გავიდეს","რომ კუნთები მოვამზადოთ დატვირთვისთვის და ტრავმის რისკი შევამციროთ","რომ გავიღლებოთ"],a:1,e:"გახურება სისხლის მიმოქცევას აჩქარებს და კუნთებს ამზადებს."},{q:"ვარჯიშის ბოლოს რა არის სასარგებლო?",o:["უცებ გაჩერება და დაჯდომა","გაწელვა და სუნთქვის დაწყნარება","ყველაზე სწრაფი სირბილი"],a:1,e:"მშვიდი დასრულება გულისცემასა და სუნთქვას თანდათან ამშვიდებს."},{q:"რა გვჭირდება სპორტული დატვირთვისას?",o:["წყლის დალევა საჭიროებისამებრ","არაფრის დალევა","მხოლოდ ტკბილი სასმელი"],a:0,e:"ორგანიზმს ვარჯიშისას სითხე სჭირდება."}]},{t:"ჯანსაღი ცხოვრების წესი",q:[{q:"დაახლოებით რამდენი მოძრაობა სჭირდება ბავშვს ყოველდღე?",o:["10 წუთი","დაახლოებით 60 წუთი","5 საათი"],a:1,e:"ჯანმოს რეკომენდაციით, სკოლის ასაკის ბავშვებისთვის საშუალოდ დაახლოებით 60 წუთია სასურველი."},{q:"რომელი ჩვევა ეხმარება ჯანმრთელობას?",o:["მთელი დღე ეკრანთან ჯდომა","რეგულარული მოძრაობა და საკმარისი ძილი","ვარჯიშის გამოტოვება"],a:1,e:"მოძრაობა და ძილი ერთად უფრო კარგ თვითშეგრძნებას გვაძლევს."},{q:"რას გვასწავლის გუნდური თამაში?",o:["თანამშრომლობას და ერთმანეთის პატივისცემას","არაფერს","მხოლოდ გამარჯვების მნიშვნელობას"],a:0,e:"გუნდში ერთმანეთს ვეხმარებით და წესებს ვიცავთ."}]}];
+var box=document.getElementById('quizBox');
+function sh(a){return a.slice().sort(function(){return Math.random()-.5})}
+function ad(l,f){var b=document.createElement('button');b.className='btn';b.textContent=l;b.onclick=f;box.appendChild(b)}
+function menu(){box.innerHTML='<h3>აირჩიე ტესტი</h3>';T.forEach(function(t,i){var b=document.createElement('button');b.className='opt';b.textContent=t.t;b.onclick=function(){go(i)};box.appendChild(b)})}
+function go(i){var qs=sh(T[i].q),n=0,s=0;(function show(){
+box.innerHTML='';var h=document.createElement('h3');box.appendChild(h);
+if(n>=qs.length){h.textContent='შედეგი: '+s+' / '+qs.length;ad('თავიდან ცდა',function(){go(i)});ad('სხვა ტესტი',menu);return}
+var q=qs[n],done=false,bs=[],ex=document.createElement('p');ex.setAttribute('role','status');
+h.textContent=(n+1)+'/'+qs.length+'. '+q.q;
+sh(q.o.map(function(x,k){return{x:x,ok:k===q.a}})).forEach(function(o){var b=document.createElement('button');b.className='opt';b.textContent=o.x;bs.push([b,o.ok]);
+b.onclick=function(){if(done)return;done=true;if(o.ok)s++;else b.classList.add('bad');bs.forEach(function(r){if(r[1])r[0].classList.add('ok')});ex.textContent=(o.ok?'სწორია! ':'არასწორია. ')+q.e;ad(n+1<qs.length?'შემდეგი':'შედეგი',function(){n++;show()})};box.appendChild(b)});
+box.appendChild(ex)})()}
+menu();
+})();
+</script>
+<script>
+(async()=>{try{const r=await fetch('/api/posts',{headers:{Accept:'application/json'}});if(!r.ok)return;const posts=await r.json();const root=document.querySelector('#managedPosts');for(const p of posts){const card=document.createElement('article');card.className='post';const tag=document.createElement('span');tag.className='tag';tag.textContent=p.category;const title=document.createElement('h3');title.textContent=p.title;const body=document.createElement('p');body.textContent=p.body;const date=document.createElement('small');date.textContent=new Date(p.created_at+'Z').toLocaleDateString(document.documentElement.lang==='ka'?'ka-GE':'en');card.append(tag,title,body,date);root.append(card)}}catch{}})();
+</script></body>
+</html>

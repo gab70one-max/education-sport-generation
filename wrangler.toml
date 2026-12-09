@@ -1,0 +1,14 @@
+name = "education-sport-generation"
+compatibility_date = "2026-12-09"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "education-sport-generation"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[vars]
+ADMIN_EMAIL = "gab70one@gmail.com"
+ACCESS_TEAM_DOMAIN = "REPLACE_WITH_YOUR_TEAM.cloudflareaccess.com"
+ACCESS_AUD = "REPLACE_WITH_ACCESS_APPLICATION_AUD"
