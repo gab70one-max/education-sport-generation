@@ -1,4 +1,5 @@
-import { requireAdmin } from "../../../_lib/auth.js";
+import { requireAdmin, sameOrigin } from "../../../_lib/auth.js";
+
 const json = (data, status = 200) =>
   Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
 
@@ -9,6 +10,9 @@ export async function onRequest({ request, env, params }) {
 
   const method = request.method;
   const id = params.id;
+  if (["POST", "PUT", "DELETE"].includes(method) && !sameOrigin(request)) {
+    return json({ error: "მოთხოვნა უარყოფილია." }, 403);
+  }
   if (method === "GET" && !id) {
     const { results } = await env.DB.prepare(
       "SELECT id, title, category, body, created_at FROM posts ORDER BY created_at DESC",
