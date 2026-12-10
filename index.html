@@ -31,7 +31,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero{background:var(--navy);color:#fff;padding:56px 0 72px;position:relative;overflow:hidden}
 .hero svg{position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:min(520px,90vw);opacity:.22}
 .hero .wrap{position:relative}
-.hero h1{font-size:clamp(1.75rem,6vw,3.35rem);line-height:1.15;font-weight:800;margin:0 0 16px;max-width:14em}
+.hero h1{font-size:clamp(1.5rem,calc(6vw - 4px),3.1rem);line-height:1.15;font-weight:800;margin:0 0 16px;max-width:14em}
 .hero p{max-width:34em;margin:0 0 28px;color:#dbe1f5}
 .btn{display:inline-block;background:var(--orange);color:var(--orange-ink);font-weight:800;text-decoration:none;padding:12px 24px;border-radius:999px;border:0;font-family:inherit;font-size:1rem;cursor:pointer}
 .btn.alt{background:transparent;color:inherit;border:2px solid currentColor;margin-left:8px}
@@ -114,6 +114,7 @@ function makePostCard(post,featured){const card=document.createElement('article'
 (async()=>{try{const r=await fetch('/api/posts',{headers:{Accept:'application/json'}});if(!r.ok)throw new Error('posts unavailable');const posts=await r.json(),visible=posts.filter(p=>typeof p.body==='string'&&p.body.indexOf(QUIZ_PREFIX)!==0),featureIndex=visible.findIndex(p=>typeof p.body==='string'&&p.body.indexOf(FEATURED_PREFIX)===0),latest=document.querySelector('#latestPost'),recent=document.querySelector('#recentPosts');if(featureIndex>=0){latest.append(makePostCard(visible[featureIndex],true))}else{const placeholder=document.createElement('div');placeholder.className='latest-placeholder';placeholder.textContent='ახალი პოსტი აქ გამოჩნდება.';latest.append(placeholder)}const older=featureIndex>=0?visible.filter((p,i)=>i!==featureIndex):visible;older.slice(0,3).forEach(p=>recent.append(makePostCard(p,false)))}catch{const latest=document.querySelector('#latestPost'),note=document.createElement('div');note.className='latest-placeholder';note.textContent='პოსტების ჩატვირთვა ვერ მოხერხდა.';latest.append(note)}})();
 </script></body>
 </html>
+
 
 
 
