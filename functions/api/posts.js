@@ -35,7 +35,7 @@ export async function onRequest({ request, env }) {
     const id = crypto.randomUUID();
     await env.DB.prepare(
       "INSERT INTO posts (id, title, category, body) VALUES (?, ?, ?, ?)",
-    ).bind(id, String(input.title).trim(), String(input.category || "სტატია").trim(), String(input.body).trim()).run();
+    ).bind(id, String(input.title).trim(), String(input.category ?? "").trim(), String(input.body).trim()).run();
     return json({ id }, 201);
   }
 
@@ -47,7 +47,7 @@ export async function onRequest({ request, env }) {
     }
     const result = await env.DB.prepare(
       "UPDATE posts SET title = ?, category = ?, body = ? WHERE id = ?",
-    ).bind(String(input.title).trim(), String(input.category || "სტატია").trim(), String(input.body).trim(), String(input.id)).run();
+    ).bind(String(input.title).trim(), String(input.category ?? "").trim(), String(input.body).trim(), String(input.id)).run();
     return result.meta.changes ? json({ ok: true }) : json({ error: "პოსტი ვერ ვიპოვე." }, 404);
   }
 
