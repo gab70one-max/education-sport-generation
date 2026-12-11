@@ -89,9 +89,9 @@ footer a{color:#fff}.list{max-width:42em;padding-left:1.2em}#langBtn{padding:4px
 </main>
 
 <footer id="contact"><div class="wrap">
- <strong>კონტაქტი</strong><br>
- ელფოსტა: <a href="mailto:gab70one@gmail.com">gab70one@gmail.com</a><br>Facebook: <a href="https://www.facebook.com/gabriel.qurasbediani" target="_blank" rel="noopener">ჩემი Facebook გვერდი</a><br>
- © განათლება სპორტი და თაობა
+ <strong id="contactTitle">კონტაქტი</strong><br>
+ ელფოსტა: <a id="contactEmail" href="mailto:gab70one@gmail.com">gab70one@gmail.com</a><br>Facebook: <a id="contactFacebook" href="https://www.facebook.com/gabriel.qurasbediani" target="_blank" rel="noopener">ჩემი Facebook გვერდი</a><br>
+ <span id="copyrightText">© განათლება სპორტი და თაობა</span>
 </div></footer>
 
 <script>
@@ -111,7 +111,7 @@ document.getElementById('langBtn').addEventListener('click',function(){
 
 </script>
 <script>
-(async()=>{try{const r=await fetch('/api/site-content',{headers:{Accept:'application/json'}});if(!r.ok)return;const d=await r.json();if(typeof d.title==='string')document.querySelector('#heroTitle').textContent=d.title;if(typeof d.description==='string')document.querySelector('#heroDescription').textContent=d.description;if(typeof d.button==='string')document.querySelector('#heroButton').textContent=d.button;if(typeof d.aboutTitle==='string')document.querySelector('#aboutTitle').textContent=d.aboutTitle;if(typeof d.aboutDescription==='string')document.querySelector('#aboutDescription').textContent=d.aboutDescription;if(typeof d.postsTitle==='string')document.querySelector('#postsHeading').textContent=d.postsTitle;if(typeof d.postsDescription==='string')document.querySelector('#postsDescription').textContent=d.postsDescription}catch{}})();
+(async()=>{try{const r=await fetch('/api/site-content',{headers:{Accept:'application/json'}});if(!r.ok)return;const d=await r.json();if(typeof d.title==='string')document.querySelector('#heroTitle').textContent=d.title;if(typeof d.description==='string')document.querySelector('#heroDescription').textContent=d.description;if(typeof d.button==='string')document.querySelector('#heroButton').textContent=d.button;if(typeof d.aboutTitle==='string')document.querySelector('#aboutTitle').textContent=d.aboutTitle;if(typeof d.aboutDescription==='string')document.querySelector('#aboutDescription').textContent=d.aboutDescription;if(typeof d.postsTitle==='string')document.querySelector('#postsHeading').textContent=d.postsTitle;if(typeof d.postsDescription==='string')document.querySelector('#postsDescription').textContent=d.postsDescription;if(typeof d.contactTitle==='string')document.querySelector('#contactTitle').textContent=d.contactTitle;if(typeof d.contactEmail==='string'){const email=document.querySelector('#contactEmail');email.textContent=d.contactEmail;email.href='mailto:'+d.contactEmail}if(typeof d.contactFacebookLabel==='string')document.querySelector('#contactFacebook').textContent=d.contactFacebookLabel;if(typeof d.contactFacebookUrl==='string')document.querySelector('#contactFacebook').href=d.contactFacebookUrl;if(typeof d.copyrightText==='string')document.querySelector('#copyrightText').textContent=d.copyrightText}catch{}})();
 </script>
 <script>
 function appendTextWithLinks(parent,text){const value=String(text||''),pattern=/https?:\/\/[^\s<>"']+/gi;let last=0,match;while((match=pattern.exec(value))){parent.append(document.createTextNode(value.slice(last,match.index)));const raw=match[0],url=raw.replace(/[.,!?;:]+$/,'');if(url){const link=document.createElement('a');link.href=url;link.textContent=url;link.target='_blank';link.rel='noopener noreferrer';parent.append(link);parent.append(document.createTextNode(raw.slice(url.length)))}else parent.append(document.createTextNode(raw));last=pattern.lastIndex}parent.append(document.createTextNode(value.slice(last)))}
