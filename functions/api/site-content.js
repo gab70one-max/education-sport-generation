@@ -5,6 +5,8 @@ const DEFAULT_CONTENT = {
   title: "მოძრაობა ბავშვობიდან ცხოვრების წესამდე",
   description: "გამარჯობა, მე გაბრიელი ვარ, ფიზიკური აღზრდისა და სპორტის მასწავლებელი. აქ ნახავ ჩემს გაკვეთილებსა და სტატიებს, რომლებსაც გამოცდილების მიხედვით გაგიზიარებ.",
   button: "წაიკითხე ბლოგი",
+  aboutTitle: "ჩემ შესახებ",
+  aboutDescription: "გამარჯობა! მე გაბრიელი ვარ, ფიზიკური აღზრდისა და სპორტის მასწავლებელი 1-დან მე-12 კლასამდე. ჩემი მიზანია, მოსწავლეებს მოძრაობა შეუყვარდეთ.",
 };
 const json = (data, status = 200, cache = "no-store") => Response.json(data, {
   status,
@@ -20,7 +22,7 @@ export async function onRequest({ request, env }) {
     if (!row) return json(DEFAULT_CONTENT);
     try {
       const content = JSON.parse(row.body);
-      return json(content);
+      return json({ ...DEFAULT_CONTENT, ...content });
     } catch {
       return json({ error: "მთავარი გვერდის ტექსტის წაკითხვა ვერ მოხერხდა." }, 500);
     }
@@ -33,16 +35,29 @@ export async function onRequest({ request, env }) {
 
   const input = await request.json().catch(() => null);
   if (!input) return json({ error: "მოთხოვნის მონაცემები ვერ წავიკითხე." }, 400);
-  const content = {
-    title: String(input.title || "").trim(),
-    description: String(input.description || "").trim(),
-    button: String(input.button || "").trim(),
-  };
-  if (!content.title || !content.description || !content.button) {
-    return json({ error: "შეავსე სათაური, ტექსტი და ღილაკის წარწერა." }, 400);
+  const fields = ["title", "description", "button", "aboutTitle", "aboutDescription"];
+  if (!fields.some((field) => Object.prototype.hasOwnProperty.call(input, field))) {
+    return json({ error: "შესანახი ტექსტი ვერ ვიპოვე." }, 400);
   }
-  if (content.title.length > 160 || content.description.length > 1200 || content.button.length > 80) {
-    return json({ error: "ერთ-ერთი ველი დასაშვებზე გრძელია." }, 400);
+  const row = await env.DB.prepare("SELECT body FROM posts WHERE id = ?")
+    .bind(CONTENT_ID).first();
+  let content = { ...DEFAULT_CONTENT };
+  if (row) {
+    try {
+      content = { ...content, ...JSON.parse(row.body) };
+    } catch {
+      return json({ error: "არსებული ტექსტის წაკითხვა ვერ მოხერხდა." }, 500);
+    }
+  }
+  for (const field of fields) {
+    if (Object.prototype.hasOwnProperty.call(input, field)) {
+      content[field] = String(input[field] ?? "").trim();
+    }
+  }
+  const limits = { title: 160, description: 1200, button: 80, aboutTitle: 120, aboutDescription: 1600 };
+  for (const field of fields) {
+    if (!content[field]) return json({ error: "შეავსე ყველა შესაბამისი ტექსტის ველი." }, 400);
+    if (content[field].length > limits[field]) return json({ error: "ერთ-ერთი ველი დასაშვებზე გრძელია." }, 400);
   }
 
   await env.DB.prepare(
