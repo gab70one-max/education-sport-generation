@@ -21,6 +21,7 @@ a{color:inherit}
 header{background:var(--navy);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
 header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
 .brand{font-weight:800;text-decoration:none;font-size:1rem;line-height:1.3}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand img{width:42px;height:42px;object-fit:contain;border-radius:8px}.brand span{display:block}
 nav ul{display:none;list-style:none;margin:0;padding:0}
 nav.open ul{display:block;position:absolute;left:0;right:0;top:100%;background:var(--navy);padding:8px 20px 16px}
 nav a{display:block;padding:10px 0;text-decoration:none;font-weight:600}
@@ -54,13 +55,13 @@ footer a{color:#fff}.list{max-width:42em;padding-left:1.2em}#langBtn{padding:4px
 <body>
 <header>
  <div class="wrap">
-  <a class="brand" href="#top">განათლება სპორტი და თაობა</a>
+  <a class="brand" href="#top"><img id="siteLogo" alt="" hidden><span>განათლება სპორტი და თაობა</span></a>
   <nav id="nav" aria-label="მთავარი მენიუ">
    <button id="menuBtn" aria-label="მენიუ" aria-expanded="false" aria-controls="menuList"><span></span><span></span><span></span></button>
    <ul id="menuList">
     <li><a href="#top" aria-current="page">მთავარი</a></li>
-    <li><a href="#about">ჩემ შესახებ</a></li>
     <li><a href="#blog">ბლოგი</a></li>
+    <li><a href="#about">ჩემ შესახებ</a></li>
     <li><a href="#contact">კონტაქტი</a></li>
    </ul>
   </nav><button id="langBtn" class="btn" aria-label="English / ქართული">EN</button>
@@ -111,7 +112,7 @@ document.getElementById('langBtn').addEventListener('click',function(){
 
 </script>
 <script>
-(async()=>{try{const r=await fetch('/api/site-content',{headers:{Accept:'application/json'}});if(!r.ok)return;const d=await r.json();if(typeof d.title==='string')document.querySelector('#heroTitle').textContent=d.title;if(typeof d.description==='string')document.querySelector('#heroDescription').textContent=d.description;if(typeof d.button==='string')document.querySelector('#heroButton').textContent=d.button;if(typeof d.aboutTitle==='string')document.querySelector('#aboutTitle').textContent=d.aboutTitle;if(typeof d.aboutDescription==='string')document.querySelector('#aboutDescription').textContent=d.aboutDescription;if(typeof d.postsTitle==='string')document.querySelector('#postsHeading').textContent=d.postsTitle;if(typeof d.postsDescription==='string')document.querySelector('#postsDescription').textContent=d.postsDescription;if(typeof d.contactTitle==='string')document.querySelector('#contactTitle').textContent=d.contactTitle;if(typeof d.contactEmail==='string'){const email=document.querySelector('#contactEmail');email.textContent=d.contactEmail;email.href='mailto:'+d.contactEmail}if(typeof d.contactFacebookLabel==='string')document.querySelector('#contactFacebook').textContent=d.contactFacebookLabel;if(typeof d.contactFacebookUrl==='string')document.querySelector('#contactFacebook').href=d.contactFacebookUrl;if(typeof d.copyrightText==='string')document.querySelector('#copyrightText').textContent=d.copyrightText}catch{}})();
+(async()=>{try{const r=await fetch('/api/site-content',{headers:{Accept:'application/json'}});if(!r.ok)return;const d=await r.json();if(typeof d.title==='string')document.querySelector('#heroTitle').textContent=d.title;if(typeof d.description==='string')document.querySelector('#heroDescription').textContent=d.description;if(typeof d.button==='string')document.querySelector('#heroButton').textContent=d.button;if(typeof d.aboutTitle==='string')document.querySelector('#aboutTitle').textContent=d.aboutTitle;if(typeof d.aboutDescription==='string')document.querySelector('#aboutDescription').textContent=d.aboutDescription;if(typeof d.postsTitle==='string')document.querySelector('#postsHeading').textContent=d.postsTitle;if(typeof d.postsDescription==='string')document.querySelector('#postsDescription').textContent=d.postsDescription;if(typeof d.contactTitle==='string')document.querySelector('#contactTitle').textContent=d.contactTitle;if(typeof d.contactEmail==='string'){const email=document.querySelector('#contactEmail');email.textContent=d.contactEmail;email.href='mailto:'+d.contactEmail}if(typeof d.contactFacebookLabel==='string')document.querySelector('#contactFacebook').textContent=d.contactFacebookLabel;if(typeof d.contactFacebookUrl==='string')document.querySelector('#contactFacebook').href=d.contactFacebookUrl;if(typeof d.copyrightText==='string')document.querySelector('#copyrightText').textContent=d.copyrightText;if(typeof d.logoDataUrl==='string'&&d.logoDataUrl){const logo=document.querySelector('#siteLogo');logo.src=d.logoDataUrl;logo.hidden=false}}catch{}})();
 </script>
 <script>
 function appendTextWithLinks(parent,text){const value=String(text||''),pattern=/https?:\/\/[^\s<>"']+/gi;let last=0,match;while((match=pattern.exec(value))){parent.append(document.createTextNode(value.slice(last,match.index)));const raw=match[0],url=raw.replace(/[.,!?;:]+$/,'');if(url){const link=document.createElement('a');link.href=url;link.textContent=url;link.target='_blank';link.rel='noopener noreferrer';parent.append(link);parent.append(document.createTextNode(raw.slice(url.length)))}else parent.append(document.createTextNode(raw));last=pattern.lastIndex}parent.append(document.createTextNode(value.slice(last)))}

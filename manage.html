@@ -34,8 +34,18 @@
 
     <section id="manager" class="hidden">
       <div class="row" style="justify-content:space-between"><h1>საიტის მართვა</h1><button id="logout" class="secondary" type="button">გასვლა</button></div>
+      <section class="panel" aria-labelledby="logoContentTitle">
+        <h2 id="logoContentTitle">1. საიტის ლოგო</h2>
+        <p class="muted">აირჩიე PNG, JPG, WEBP ან GIF ლოგო (მაქსიმუმ 1 მბ). ის საიტის თავში, სახელის გვერდით გამოჩნდება.</p>
+        <form id="logoForm">
+          <label for="logoFileInput">ლოგოს სურათი</label><input id="logoFileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+          <img id="logoPreview" alt="ლოგოს წინასწარი ხედი" class="hidden" style="display:block;max-width:180px;max-height:120px;object-fit:contain;margin-top:14px;background:#fff;border-radius:8px;padding:6px">
+          <div class="row"><button type="submit">ლოგოს შენახვა</button><button id="removeLogo" class="secondary" type="button">ლოგოს წაშლა</button></div>
+        </form>
+        <p id="logoStatus" role="status" aria-live="polite"></p>
+      </section>
       <section class="panel" aria-labelledby="heroContentTitle">
-        <h2 id="heroContentTitle">1. მთავარი გვერდის სათაური</h2>
+        <h2 id="heroContentTitle">2. მთავარი გვერდის სათაური</h2>
         <form id="heroForm">
           <label for="heroTitleInput">დიდი სათაური</label><input id="heroTitleInput" maxlength="160" required>
           <label for="heroDescriptionInput">შესავალი ტექსტი</label><textarea id="heroDescriptionInput" maxlength="1200" required></textarea>
@@ -44,7 +54,7 @@
         </form>
         <p id="heroStatus" role="status" aria-live="polite"></p>
       </section>
-      <h2 id="postManagementTitle">2. პოსტების მართვა</h2>
+      <h2 id="postManagementTitle">3. პოსტების მართვა</h2>
       <section class="panel" aria-labelledby="postsContentTitle">
         <h3 id="postsContentTitle">პოსტების სექციის სათაური და აღწერა</h3>
         <form id="postsContentForm">
@@ -68,7 +78,7 @@
       </section>
       <section aria-labelledby="postsTitle"><h2 id="postsTitle">გამოქვეყნებული პოსტები</h2><div id="posts"></div></section>
       <section class="panel" aria-labelledby="aboutContentTitle">
-        <h2 id="aboutContentTitle">3. ჩემ შესახებ</h2>
+        <h2 id="aboutContentTitle">4. ჩემ შესახებ</h2>
         <form id="aboutForm">
           <label for="aboutTitleInput">სათაური</label><input id="aboutTitleInput" maxlength="120" required>
           <label for="aboutDescriptionInput">ტექსტი</label><textarea id="aboutDescriptionInput" maxlength="1600" required></textarea>
@@ -77,7 +87,7 @@
         <p id="aboutStatus" role="status" aria-live="polite"></p>
       </section>
       <section class="panel" aria-labelledby="contactContentTitle">
-        <h2 id="contactContentTitle">4. კონტაქტი</h2>
+        <h2 id="contactContentTitle">5. კონტაქტი</h2>
         <form id="contactForm">
           <label for="contactTitleInput">სათაური</label><input id="contactTitleInput" maxlength="80" required>
           <label for="contactEmailInput">ელფოსტა</label><input id="contactEmailInput" type="email" maxlength="254" required>
@@ -93,12 +103,16 @@
   <script>
     const loginPanel=document.querySelector('#loginPanel'), manager=document.querySelector('#manager'), loginForm=document.querySelector('#loginForm'), loginStatus=document.querySelector('#loginStatus'), form=document.querySelector('#postForm'), list=document.querySelector('#posts'), status=document.querySelector('#status'), cancel=document.querySelector('#cancel'), category=document.querySelector('#category');
     const FEATURED_PREFIX='__FEATURED_LATEST_V1__:';
-    const heroForm=document.querySelector('#heroForm'),heroStatus=document.querySelector('#heroStatus'),aboutForm=document.querySelector('#aboutForm'),aboutStatus=document.querySelector('#aboutStatus'),postsContentForm=document.querySelector('#postsContentForm'),postsContentStatus=document.querySelector('#postsContentStatus'),contactForm=document.querySelector('#contactForm'),contactStatus=document.querySelector('#contactStatus');
+    const heroForm=document.querySelector('#heroForm'),heroStatus=document.querySelector('#heroStatus'),aboutForm=document.querySelector('#aboutForm'),aboutStatus=document.querySelector('#aboutStatus'),postsContentForm=document.querySelector('#postsContentForm'),postsContentStatus=document.querySelector('#postsContentStatus'),contactForm=document.querySelector('#contactForm'),contactStatus=document.querySelector('#contactStatus'),logoForm=document.querySelector('#logoForm'),logoStatus=document.querySelector('#logoStatus'),logoInput=document.querySelector('#logoFileInput'),logoPreview=document.querySelector('#logoPreview');
+    let currentLogoData='';
     let editing=null, editingFeatured=false;
     async function request(url,options={}){const response=await fetch(url,{...options,credentials:'same-origin',headers:{...(options.body?{'Content-Type':'application/json'}:{}),...(options.headers||{})}});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||`შეცდომა (${response.status})`);return data}
     function showManager(){loginPanel.classList.add('hidden');manager.classList.remove('hidden');loadPosts();loadHeroContent()}
     async function checkSession(){try{const result=await request('/api/session');if(result.authenticated)showManager()}catch{}}
-    async function loadHeroContent(){try{const content=await request('/api/site-content');if(typeof content.title==='string')document.querySelector('#heroTitleInput').value=content.title;if(typeof content.description==='string')document.querySelector('#heroDescriptionInput').value=content.description;if(typeof content.button==='string')document.querySelector('#heroButtonInput').value=content.button;if(typeof content.aboutTitle==='string')document.querySelector('#aboutTitleInput').value=content.aboutTitle;if(typeof content.aboutDescription==='string')document.querySelector('#aboutDescriptionInput').value=content.aboutDescription;if(typeof content.postsTitle==='string')document.querySelector('#postsHeadingInput').value=content.postsTitle;if(typeof content.postsDescription==='string')document.querySelector('#postsDescriptionInput').value=content.postsDescription;if(typeof content.contactTitle==='string')document.querySelector('#contactTitleInput').value=content.contactTitle;if(typeof content.contactEmail==='string')document.querySelector('#contactEmailInput').value=content.contactEmail;if(typeof content.contactFacebookLabel==='string')document.querySelector('#contactFacebookLabelInput').value=content.contactFacebookLabel;if(typeof content.contactFacebookUrl==='string')document.querySelector('#contactFacebookUrlInput').value=content.contactFacebookUrl;if(typeof content.copyrightText==='string')document.querySelector('#copyrightTextInput').value=content.copyrightText}catch(error){heroStatus.textContent=error.message;aboutStatus.textContent=error.message;postsContentStatus.textContent=error.message;contactStatus.textContent=error.message}}
+    async function loadHeroContent(){try{const content=await request('/api/site-content');if(typeof content.title==='string')document.querySelector('#heroTitleInput').value=content.title;if(typeof content.description==='string')document.querySelector('#heroDescriptionInput').value=content.description;if(typeof content.button==='string')document.querySelector('#heroButtonInput').value=content.button;if(typeof content.aboutTitle==='string')document.querySelector('#aboutTitleInput').value=content.aboutTitle;if(typeof content.aboutDescription==='string')document.querySelector('#aboutDescriptionInput').value=content.aboutDescription;if(typeof content.postsTitle==='string')document.querySelector('#postsHeadingInput').value=content.postsTitle;if(typeof content.postsDescription==='string')document.querySelector('#postsDescriptionInput').value=content.postsDescription;if(typeof content.contactTitle==='string')document.querySelector('#contactTitleInput').value=content.contactTitle;if(typeof content.contactEmail==='string')document.querySelector('#contactEmailInput').value=content.contactEmail;if(typeof content.contactFacebookLabel==='string')document.querySelector('#contactFacebookLabelInput').value=content.contactFacebookLabel;if(typeof content.contactFacebookUrl==='string')document.querySelector('#contactFacebookUrlInput').value=content.contactFacebookUrl;if(typeof content.copyrightText==='string')document.querySelector('#copyrightTextInput').value=content.copyrightText;if(typeof content.logoDataUrl==='string'){currentLogoData=content.logoDataUrl;if(currentLogoData){logoPreview.src=currentLogoData;logoPreview.classList.remove('hidden')}}}catch(error){heroStatus.textContent=error.message;aboutStatus.textContent=error.message;postsContentStatus.textContent=error.message;contactStatus.textContent=error.message;logoStatus.textContent=error.message}}
+    logoInput.addEventListener('change',()=>{logoStatus.textContent='';const file=logoInput.files&&logoInput.files[0];if(!file)return;if(!['image/png','image/jpeg','image/webp','image/gif'].includes(file.type)){logoInput.value='';logoStatus.textContent='აირჩიე PNG, JPG, WEBP ან GIF სურათი.';return}if(file.size>1024*1024){logoInput.value='';logoStatus.textContent='ლოგოს ფაილი 1 მბ-ზე პატარა უნდა იყოს.';return}const reader=new FileReader();reader.onload=()=>{currentLogoData=String(reader.result||'');logoPreview.src=currentLogoData;logoPreview.classList.remove('hidden')};reader.onerror=()=>{logoStatus.textContent='ფაილის წაკითხვა ვერ მოხერხდა.'};reader.readAsDataURL(file)});
+    logoForm.addEventListener('submit',async event=>{event.preventDefault();logoStatus.textContent='';if(!currentLogoData){logoStatus.textContent='ჯერ აირჩიე ლოგოს სურათი.';return}try{await request('/api/site-content',{method:'PUT',body:JSON.stringify({logoDataUrl:currentLogoData})});logoStatus.textContent='ლოგო შენახულია.'}catch(error){logoStatus.textContent=error.message}});
+    document.querySelector('#removeLogo').addEventListener('click',async()=>{logoStatus.textContent='';try{await request('/api/site-content',{method:'PUT',body:JSON.stringify({logoDataUrl:''})});currentLogoData='';logoInput.value='';logoPreview.removeAttribute('src');logoPreview.classList.add('hidden');logoStatus.textContent='ლოგო წაიშალა.'}catch(error){logoStatus.textContent=error.message}});
     function element(tag,text,className){const node=document.createElement(tag);node.textContent=text;if(className)node.className=className;return node}
     function appendTextWithLinks(parent,text){const value=String(text||''),pattern=/https?:\/\/[^\s<>"']+/gi;let last=0,match;while((match=pattern.exec(value))){parent.append(document.createTextNode(value.slice(last,match.index)));const raw=match[0],url=raw.replace(/[.,!?;:]+$/,'');if(url){const link=document.createElement('a');link.href=url;link.textContent=url;link.target='_blank';link.rel='noopener noreferrer';parent.append(link);parent.append(document.createTextNode(raw.slice(url.length)))}else parent.append(document.createTextNode(raw));last=pattern.lastIndex}parent.append(document.createTextNode(value.slice(last)))}
     async function loadPosts(){try{const posts=await request('/api/posts');list.replaceChildren();const visible=posts.filter(post=>!(typeof post.body==='string'&&post.body.startsWith('__INTERACTIVE_QUIZ_V1__:')));if(!visible.length){list.append(element('p','პოსტები ჯერ არ არის.','muted'));return}for(const post of visible){const featured=typeof post.body==='string'&&post.body.startsWith(FEATURED_PREFIX),body=featured?post.body.slice(FEATURED_PREFIX.length):post.body,card=element('article','','post'),content=element('div',''),heading=element('h3',post.title),meta=element('p',post.category,'muted'),text=element('p',''),actions=element('div','','row'),edit=element('button','რედაქტირება','secondary'),remove=element('button','წაშლა','danger');appendTextWithLinks(text,body);edit.type=remove.type='button';edit.onclick=()=>{editing=post.id;editingFeatured=featured;document.querySelector('#title').value=post.title;category.value=post.category||'';document.querySelector('#body').value=body;document.querySelector('#formTitle').textContent='პოსტის რედაქტირება';cancel.hidden=false;window.scrollTo({top:0,behavior:'smooth'})};remove.onclick=async()=>{if(!confirm('წავშალო ეს პოსტი?'))return;try{await request('/api/posts',{method:'DELETE',body:JSON.stringify({id:post.id})});await loadPosts()}catch(error){status.textContent=error.message}};content.append(heading);if(post.category)content.append(meta);content.append(text);actions.append(edit,remove);card.append(content,actions);list.append(card)}}catch(error){status.textContent=error.message}}
