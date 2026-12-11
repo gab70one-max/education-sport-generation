@@ -78,8 +78,8 @@ footer a{color:#fff}.list{max-width:42em;padding-left:1.2em}#langBtn{padding:4px
 </div>
 
 <section id="blog"><div class="wrap">
- <h2>ბოლო პოსტები</h2>
- <p class="sub">აქ გამოჩნდება ადმინის პანელიდან დამატებული უახლესი პოსტები.</p>
+ <h2 id="postsHeading">ბოლო პოსტები</h2>
+ <p id="postsDescription" class="sub">აქ გამოჩნდება ადმინის პანელიდან დამატებული უახლესი პოსტები.</p>
  <div id="latestPost" aria-live="polite"></div>
  <div id="recentPosts" class="posts" aria-live="polite"></div>
  <nav id="postsPagination" class="posts-pagination" aria-label="ძველი და ახალი პოსტები" hidden><button id="newerPosts" type="button">← ახალი პოსტები</button><span id="postPageLabel"></span><button id="olderPosts" type="button">ძველი პოსტები →</button></nav>
@@ -111,7 +111,7 @@ document.getElementById('langBtn').addEventListener('click',function(){
 
 </script>
 <script>
-(async()=>{try{const r=await fetch('/api/site-content',{headers:{Accept:'application/json'}});if(!r.ok)return;const d=await r.json();if(typeof d.title==='string')document.querySelector('#heroTitle').textContent=d.title;if(typeof d.description==='string')document.querySelector('#heroDescription').textContent=d.description;if(typeof d.button==='string')document.querySelector('#heroButton').textContent=d.button;if(typeof d.aboutTitle==='string')document.querySelector('#aboutTitle').textContent=d.aboutTitle;if(typeof d.aboutDescription==='string')document.querySelector('#aboutDescription').textContent=d.aboutDescription}catch{}})();
+(async()=>{try{const r=await fetch('/api/site-content',{headers:{Accept:'application/json'}});if(!r.ok)return;const d=await r.json();if(typeof d.title==='string')document.querySelector('#heroTitle').textContent=d.title;if(typeof d.description==='string')document.querySelector('#heroDescription').textContent=d.description;if(typeof d.button==='string')document.querySelector('#heroButton').textContent=d.button;if(typeof d.aboutTitle==='string')document.querySelector('#aboutTitle').textContent=d.aboutTitle;if(typeof d.aboutDescription==='string')document.querySelector('#aboutDescription').textContent=d.aboutDescription;if(typeof d.postsTitle==='string')document.querySelector('#postsHeading').textContent=d.postsTitle;if(typeof d.postsDescription==='string')document.querySelector('#postsDescription').textContent=d.postsDescription}catch{}})();
 </script>
 <script>
 function appendTextWithLinks(parent,text){const value=String(text||''),pattern=/https?:\/\/[^\s<>"']+/gi;let last=0,match;while((match=pattern.exec(value))){parent.append(document.createTextNode(value.slice(last,match.index)));const raw=match[0],url=raw.replace(/[.,!?;:]+$/,'');if(url){const link=document.createElement('a');link.href=url;link.textContent=url;link.target='_blank';link.rel='noopener noreferrer';parent.append(link);parent.append(document.createTextNode(raw.slice(url.length)))}else parent.append(document.createTextNode(raw));last=pattern.lastIndex}parent.append(document.createTextNode(value.slice(last)))}
