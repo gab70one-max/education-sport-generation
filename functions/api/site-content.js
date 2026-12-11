@@ -14,6 +14,7 @@ const DEFAULT_CONTENT = {
   contactFacebookLabel: "ჩემი Facebook გვერდი",
   contactFacebookUrl: "https://www.facebook.com/gabriel.qurasbediani",
   copyrightText: "© განათლება სპორტი და თაობა",
+  logoDataUrl: "",
 };
 const json = (data, status = 200, cache = "no-store") => Response.json(data, {
   status,
@@ -42,7 +43,7 @@ export async function onRequest({ request, env }) {
 
   const input = await request.json().catch(() => null);
   if (!input) return json({ error: "მოთხოვნის მონაცემები ვერ წავიკითხე." }, 400);
-  const fields = ["title", "description", "button", "aboutTitle", "aboutDescription", "postsTitle", "postsDescription", "contactTitle", "contactEmail", "contactFacebookLabel", "contactFacebookUrl", "copyrightText"];
+  const fields = ["title", "description", "button", "aboutTitle", "aboutDescription", "postsTitle", "postsDescription", "contactTitle", "contactEmail", "contactFacebookLabel", "contactFacebookUrl", "copyrightText", "logoDataUrl"];
   if (!fields.some((field) => Object.prototype.hasOwnProperty.call(input, field))) {
     return json({ error: "შესანახი ტექსტი ვერ ვიპოვე." }, 400);
   }
@@ -61,10 +62,13 @@ export async function onRequest({ request, env }) {
       content[field] = String(input[field] ?? "").trim();
     }
   }
-  const limits = { title: 160, description: 1200, button: 80, aboutTitle: 120, aboutDescription: 1600, postsTitle: 100, postsDescription: 500, contactTitle: 80, contactEmail: 254, contactFacebookLabel: 100, contactFacebookUrl: 2048, copyrightText: 180 };
+  const limits = { title: 160, description: 1200, button: 80, aboutTitle: 120, aboutDescription: 1600, postsTitle: 100, postsDescription: 500, contactTitle: 80, contactEmail: 254, contactFacebookLabel: 100, contactFacebookUrl: 2048, copyrightText: 180, logoDataUrl: 1400000 };
   for (const field of fields) {
-    if (!content[field]) return json({ error: "შეავსე ყველა შესაბამისი ტექსტის ველი." }, 400);
+    if (field !== "logoDataUrl" && !content[field]) return json({ error: "შეავსე ყველა შესაბამისი ტექსტის ველი." }, 400);
     if (content[field].length > limits[field]) return json({ error: "ერთ-ერთი ველი დასაშვებზე გრძელია." }, 400);
+  }
+  if (Object.prototype.hasOwnProperty.call(input, "logoDataUrl") && content.logoDataUrl && !/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/]+=*$/.test(content.logoDataUrl)) {
+    return json({ error: "ლოგო აირჩიე PNG, JPG, WEBP ან GIF ფორმატით." }, 400);
   }
   if (Object.prototype.hasOwnProperty.call(input, "contactEmail") && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(content.contactEmail)) {
     return json({ error: "შეიყვანე ელფოსტის სწორი მისამართი." }, 400);
