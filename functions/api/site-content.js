@@ -7,6 +7,8 @@ const DEFAULT_CONTENT = {
   button: "წაიკითხე ბლოგი",
   aboutTitle: "ჩემ შესახებ",
   aboutDescription: "გამარჯობა! მე გაბრიელი ვარ, ფიზიკური აღზრდისა და სპორტის მასწავლებელი 1-დან მე-12 კლასამდე. ჩემი მიზანია, მოსწავლეებს მოძრაობა შეუყვარდეთ.",
+  postsTitle: "ბოლო პოსტები",
+  postsDescription: "აქ გამოჩნდება ადმინის პანელიდან დამატებული უახლესი პოსტები.",
 };
 const json = (data, status = 200, cache = "no-store") => Response.json(data, {
   status,
@@ -35,7 +37,7 @@ export async function onRequest({ request, env }) {
 
   const input = await request.json().catch(() => null);
   if (!input) return json({ error: "მოთხოვნის მონაცემები ვერ წავიკითხე." }, 400);
-  const fields = ["title", "description", "button", "aboutTitle", "aboutDescription"];
+  const fields = ["title", "description", "button", "aboutTitle", "aboutDescription", "postsTitle", "postsDescription"];
   if (!fields.some((field) => Object.prototype.hasOwnProperty.call(input, field))) {
     return json({ error: "შესანახი ტექსტი ვერ ვიპოვე." }, 400);
   }
@@ -54,7 +56,7 @@ export async function onRequest({ request, env }) {
       content[field] = String(input[field] ?? "").trim();
     }
   }
-  const limits = { title: 160, description: 1200, button: 80, aboutTitle: 120, aboutDescription: 1600 };
+  const limits = { title: 160, description: 1200, button: 80, aboutTitle: 120, aboutDescription: 1600, postsTitle: 100, postsDescription: 500 };
   for (const field of fields) {
     if (!content[field]) return json({ error: "შეავსე ყველა შესაბამისი ტექსტის ველი." }, 400);
     if (content[field].length > limits[field]) return json({ error: "ერთ-ერთი ველი დასაშვებზე გრძელია." }, 400);
