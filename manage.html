@@ -46,20 +46,34 @@
         </form>
         <p id="status" role="status" aria-live="polite"></p>
       </section>
+      <section class="panel" aria-labelledby="heroContentTitle">
+        <h2 id="heroContentTitle">მთავარი გვერდის სათაური და ტექსტი</h2>
+        <form id="heroForm">
+          <label for="heroTitleInput">დიდი სათაური</label><input id="heroTitleInput" maxlength="160" required>
+          <label for="heroDescriptionInput">შესავალი ტექსტი</label><textarea id="heroDescriptionInput" maxlength="1200" required></textarea>
+          <label for="heroButtonInput">ღილაკის წარწერა</label><input id="heroButtonInput" maxlength="80" required>
+          <div class="row"><button type="submit">მთავარი ტექსტის შენახვა</button></div>
+        </form>
+        <p id="heroStatus" role="status" aria-live="polite"></p>
+      </section>
       <section aria-labelledby="postsTitle"><h2 id="postsTitle">გამოქვეყნებული პოსტები</h2><div id="posts"></div></section>
     </section>
   </main>
   <script>
     const loginPanel=document.querySelector('#loginPanel'), manager=document.querySelector('#manager'), loginForm=document.querySelector('#loginForm'), loginStatus=document.querySelector('#loginStatus'), form=document.querySelector('#postForm'), list=document.querySelector('#posts'), status=document.querySelector('#status'), cancel=document.querySelector('#cancel'), category=document.querySelector('#category');
     const FEATURED_PREFIX='__FEATURED_LATEST_V1__:';
+    const heroForm=document.querySelector('#heroForm'),heroStatus=document.querySelector('#heroStatus');
     let editing=null, editingFeatured=false;
     async function request(url,options={}){const response=await fetch(url,{...options,credentials:'same-origin',headers:{...(options.body?{'Content-Type':'application/json'}:{}),...(options.headers||{})}});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||`შეცდომა (${response.status})`);return data}
-    function showManager(){loginPanel.classList.add('hidden');manager.classList.remove('hidden');loadPosts()}
+    function showManager(){loginPanel.classList.add('hidden');manager.classList.remove('hidden');loadPosts();loadHeroContent()}
     async function checkSession(){try{const result=await request('/api/session');if(result.authenticated)showManager()}catch{}}
+    async function loadHeroContent(){try{const content=await request('/api/site-content');if(typeof content.title==='string')document.querySelector('#heroTitleInput').value=content.title;if(typeof content.description==='string')document.querySelector('#heroDescriptionInput').value=content.description;if(typeof content.button==='string')document.querySelector('#heroButtonInput').value=content.button}catch(error){heroStatus.textContent=error.message}}
     function element(tag,text,className){const node=document.createElement(tag);node.textContent=text;if(className)node.className=className;return node}
     function appendTextWithLinks(parent,text){const value=String(text||''),pattern=/https?:\/\/[^\s<>"']+/gi;let last=0,match;while((match=pattern.exec(value))){parent.append(document.createTextNode(value.slice(last,match.index)));const raw=match[0],url=raw.replace(/[.,!?;:]+$/,'');if(url){const link=document.createElement('a');link.href=url;link.textContent=url;link.target='_blank';link.rel='noopener noreferrer';parent.append(link);parent.append(document.createTextNode(raw.slice(url.length)))}else parent.append(document.createTextNode(raw));last=pattern.lastIndex}parent.append(document.createTextNode(value.slice(last)))}
     async function loadPosts(){try{const posts=await request('/api/posts');list.replaceChildren();const visible=posts.filter(post=>!(typeof post.body==='string'&&post.body.startsWith('__INTERACTIVE_QUIZ_V1__:')));if(!visible.length){list.append(element('p','პოსტები ჯერ არ არის.','muted'));return}for(const post of visible){const featured=typeof post.body==='string'&&post.body.startsWith(FEATURED_PREFIX),body=featured?post.body.slice(FEATURED_PREFIX.length):post.body,card=element('article','','post'),content=element('div',''),heading=element('h3',post.title),meta=element('p',post.category,'muted'),text=element('p',''),actions=element('div','','row'),edit=element('button','რედაქტირება','secondary'),remove=element('button','წაშლა','danger');appendTextWithLinks(text,body);edit.type=remove.type='button';edit.onclick=()=>{editing=post.id;editingFeatured=featured;document.querySelector('#title').value=post.title;category.value=post.category||'';document.querySelector('#body').value=body;document.querySelector('#formTitle').textContent='პოსტის რედაქტირება';cancel.hidden=false;window.scrollTo({top:0,behavior:'smooth'})};remove.onclick=async()=>{if(!confirm('წავშალო ეს პოსტი?'))return;try{await request('/api/posts',{method:'DELETE',body:JSON.stringify({id:post.id})});await loadPosts()}catch(error){status.textContent=error.message}};content.append(heading);if(post.category)content.append(meta);content.append(text);actions.append(edit,remove);card.append(content,actions);list.append(card)}}catch(error){status.textContent=error.message}}
     loginForm.addEventListener('submit',async event=>{event.preventDefault();loginStatus.textContent='';try{await request('/api/session',{method:'POST',body:JSON.stringify({password:document.querySelector('#password').value})});loginForm.reset();showManager()}catch(error){loginStatus.textContent=error.message}});
+
+    heroForm.addEventListener('submit',async event=>{event.preventDefault();heroStatus.textContent='';const content={title:document.querySelector('#heroTitleInput').value,description:document.querySelector('#heroDescriptionInput').value,button:document.querySelector('#heroButtonInput').value};try{await request('/api/site-content',{method:'PUT',body:JSON.stringify(content)});heroStatus.textContent='მთავარი გვერდის ტექსტი შენახულია.'}catch(error){heroStatus.textContent=error.message}});
 
     form.addEventListener('submit',async event=>{event.preventDefault();status.textContent='';const plainBody=document.querySelector('#body').value;if(!plainBody.trim()){status.textContent='შეავსე პოსტის ტექსტი.';return}const payload={title:document.querySelector('#title').value,category:category.value,body:(editing?(editingFeatured?FEATURED_PREFIX:''):FEATURED_PREFIX)+plainBody};try{await request('/api/posts',{method:editing?'PUT':'POST',body:JSON.stringify({...payload,id:editing})});form.reset();category.value='';editing=null;editingFeatured=false;cancel.hidden=true;document.querySelector('#formTitle').textContent='ახალი პოსტი';status.textContent='შენახულია.';await loadPosts()}catch(error){status.textContent=error.message}});
     cancel.onclick=()=>{editing=null;editingFeatured=false;form.reset();category.value='';cancel.hidden=true;document.querySelector('#formTitle').textContent='ახალი პოსტი';status.textContent=''};

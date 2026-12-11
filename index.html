@@ -70,9 +70,9 @@ footer a{color:#fff}.list{max-width:42em;padding-left:1.2em}#langBtn{padding:4px
 <div class="hero">
  <svg viewBox="0 0 400 260" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><rect x="10" y="10" width="380" height="240" rx="6"/><line x1="200" y1="10" x2="200" y2="250"/><circle cx="200" cy="130" r="48"/><rect x="10" y="80" width="62" height="100"/><rect x="328" y="80" width="62" height="100"/></svg>
  <div class="wrap">
-  <h1>მოძრაობა ბავშვობიდან ცხოვრების წესამდე</h1>
-  <p>გამარჯობა, მე გაბრიელი ვარ, ფიზიკური აღზრდისა და სპორტის მასწავლებელი. აქ ნახავ ჩემს გაკვეთილებსა და სტატიებს, რომლებსაც გამოცდილების მიხედვით გაგიზიარებ.</p>
-  <a class="btn" href="#blog">წაიკითხე ბლოგი</a>
+  <h1 id="heroTitle">მოძრაობა ბავშვობიდან ცხოვრების წესამდე</h1>
+  <p id="heroDescription">გამარჯობა, მე გაბრიელი ვარ, ფიზიკური აღზრდისა და სპორტის მასწავლებელი. აქ ნახავ ჩემს გაკვეთილებსა და სტატიებს, რომლებსაც გამოცდილების მიხედვით გაგიზიარებ.</p>
+  <a class="btn" id="heroButton" href="#blog">წაიკითხე ბლოგი</a>
  </div>
 </div>
 
@@ -108,6 +108,9 @@ document.getElementById('langBtn').addEventListener('click',function(){
  });
 });
 
+</script>
+<script>
+(async()=>{try{const r=await fetch('/api/site-content',{headers:{Accept:'application/json'}});if(!r.ok)return;const d=await r.json();if(typeof d.title==='string')document.querySelector('#heroTitle').textContent=d.title;if(typeof d.description==='string')document.querySelector('#heroDescription').textContent=d.description;if(typeof d.button==='string')document.querySelector('#heroButton').textContent=d.button}catch{}})();
 </script>
 <script>
 function appendTextWithLinks(parent,text){const value=String(text||''),pattern=/https?:\/\/[^\s<>"']+/gi;let last=0,match;while((match=pattern.exec(value))){parent.append(document.createTextNode(value.slice(last,match.index)));const raw=match[0],url=raw.replace(/[.,!?;:]+$/,'');if(url){const link=document.createElement('a');link.href=url;link.textContent=url;link.target='_blank';link.rel='noopener noreferrer';parent.append(link);parent.append(document.createTextNode(raw.slice(url.length)))}else parent.append(document.createTextNode(raw));last=pattern.lastIndex}parent.append(document.createTextNode(value.slice(last)))}
