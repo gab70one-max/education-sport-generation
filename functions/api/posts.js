@@ -4,6 +4,7 @@ const json = (data, status = 200, cache = "no-store") => Response.json(data, {
   status,
   headers: { "Cache-Control": cache },
 });
+const SITE_CONTENT_ID = "__site_hero_content__";
 
 export async function onRequest({ request, env }) {
   if (!env.DB) return json({ error: "Database is not configured." }, 503);
@@ -12,8 +13,8 @@ export async function onRequest({ request, env }) {
   // Public visitors can read posts. All changes require the admin password session.
   if (method === "GET") {
     const { results } = await env.DB.prepare(
-      "SELECT id, title, category, body, created_at FROM posts ORDER BY created_at DESC",
-    ).all();
+      "SELECT id, title, category, body, created_at FROM posts WHERE id != ? ORDER BY created_at DESC",
+    ).bind(SITE_CONTENT_ID).all();
     return json(results, 200, "public, max-age=60");
   }
 
