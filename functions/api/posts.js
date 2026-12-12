@@ -15,7 +15,8 @@ export async function onRequest({ request, env }) {
     const { results } = await env.DB.prepare(
       "SELECT id, title, category, body, created_at FROM posts WHERE id != ? ORDER BY created_at DESC",
     ).bind(SITE_CONTENT_ID).all();
-    return json(results, 200, "public, max-age=60");
+    // Posts are frequently edited in the admin panel; avoid stale copies after saves.
+    return json(results, 200, "no-store");
   }
 
   if (!["POST", "PUT", "DELETE"].includes(method)) {
