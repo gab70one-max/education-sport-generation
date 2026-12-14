@@ -22,7 +22,7 @@ header{background:var(--navy);color:#fff;position:sticky;top:env(safe-area-inset
 header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
 .brand{font-weight:800;text-decoration:none;font-size:1rem;line-height:1.3}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}.brand img{width:42px;height:42px;object-fit:contain;border-radius:8px}.brand span{display:block}
-.language-select{font-family:inherit;font-size:.85rem;font-weight:600;background:var(--orange);color:var(--orange-ink);border:0;border-radius:999px;padding:8px 12px;cursor:pointer;max-width:110px}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
 nav ul{display:block;visibility:hidden;opacity:0;transform:translateY(-12px) scale(.985);transform-origin:top center;pointer-events:none;transition:opacity .34s cubic-bezier(.22,1,.36,1),transform .42s cubic-bezier(.22,1,.36,1),visibility .34s;list-style:none;margin:0;position:absolute;left:0;right:0;top:100%;background:var(--navy);padding:8px 20px 16px;box-shadow:0 16px 32px #02061638}
 nav.open ul{visibility:visible;opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
 nav a{display:block;padding:10px 0;text-decoration:none;font-weight:600}
@@ -53,7 +53,7 @@ h2{font-size:1.7rem;margin:0 0 8px;line-height:1.3}
 #aboutDescription{white-space:pre-line}
 .sample{font-size:.8rem;color:var(--muted)}
 footer{background:var(--navy);color:#cfd6ee;padding:32px 0;font-size:.95rem}
-footer a{color:#fff}.list{max-width:42em;padding-left:1.2em}#langBtn{padding:4px 14px;font-size:.9rem}.post .excerpt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+footer a{color:#fff}.list{max-width:42em;padding-left:1.2em}.post .excerpt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 </head>
@@ -69,7 +69,7 @@ footer a{color:#fff}.list{max-width:42em;padding-left:1.2em}#langBtn{padding:4px
     <li><a href="#about">ჩემ შესახებ</a></li>
     <li><a href="#contact">კონტაქტი</a></li>
    </ul>
-  </nav><label class="visually-hidden" for="languageSelect">ენა / Language / Язык</label><select id="languageSelect" class="language-select" aria-label="ენა / Language / Язык"><option value="ka">ქართული</option><option value="en">English</option><option value="ru">Русский</option></select>
+  </nav>
  </div>
 </header>
 
@@ -106,9 +106,9 @@ btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.s
 document.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded',false)})});
 if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){var sectionObserver=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('is-visible');sectionObserver.unobserve(entry.target)}})},{threshold:.08});document.querySelectorAll('#blog,#about,#contact').forEach(function(section){section.classList.add('section-reveal');sectionObserver.observe(section)})}
 </script>
-<script src="/locale.js"></script>
+
 <script>
-(async()=>{try{const r=await fetch('/api/site-content',{headers:{Accept:'application/json'}});if(!r.ok)return;const d=await r.json();if(typeof d.title==='string')document.querySelector('#heroTitle').textContent=d.title;if(typeof d.description==='string')document.querySelector('#heroDescription').textContent=d.description;if(typeof d.button==='string')document.querySelector('#heroButton').textContent=d.button;if(typeof d.aboutTitle==='string')document.querySelector('#aboutTitle').textContent=d.aboutTitle;if(typeof d.aboutDescription==='string')document.querySelector('#aboutDescription').textContent=d.aboutDescription;if(typeof d.postsTitle==='string')document.querySelector('#postsHeading').textContent=d.postsTitle;if(typeof d.postsDescription==='string')document.querySelector('#postsDescription').textContent=d.postsDescription;if(typeof d.contactTitle==='string')document.querySelector('#contactTitle').textContent=d.contactTitle;if(typeof d.contactEmail==='string'){const email=document.querySelector('#contactEmail');email.textContent=d.contactEmail;email.href='mailto:'+d.contactEmail}if(typeof d.contactFacebookLabel==='string')document.querySelector('#contactFacebook').textContent=d.contactFacebookLabel;if(typeof d.contactFacebookUrl==='string')document.querySelector('#contactFacebook').href=d.contactFacebookUrl;if(typeof d.copyrightText==='string')document.querySelector('#copyrightText').textContent=d.copyrightText;if(typeof d.logoDataUrl==='string'&&d.logoDataUrl){const logo=document.querySelector('#siteLogo');logo.src=d.logoDataUrl;logo.hidden=false}window.applySiteLanguage()}catch{}})();
+(async()=>{try{const r=await fetch('/api/site-content',{headers:{Accept:'application/json'}});if(!r.ok)return;const d=await r.json();if(typeof d.title==='string')document.querySelector('#heroTitle').textContent=d.title;if(typeof d.description==='string')document.querySelector('#heroDescription').textContent=d.description;if(typeof d.button==='string')document.querySelector('#heroButton').textContent=d.button;if(typeof d.aboutTitle==='string')document.querySelector('#aboutTitle').textContent=d.aboutTitle;if(typeof d.aboutDescription==='string')document.querySelector('#aboutDescription').textContent=d.aboutDescription;if(typeof d.postsTitle==='string')document.querySelector('#postsHeading').textContent=d.postsTitle;if(typeof d.postsDescription==='string')document.querySelector('#postsDescription').textContent=d.postsDescription;if(typeof d.contactTitle==='string')document.querySelector('#contactTitle').textContent=d.contactTitle;if(typeof d.contactEmail==='string'){const email=document.querySelector('#contactEmail');email.textContent=d.contactEmail;email.href='mailto:'+d.contactEmail}if(typeof d.contactFacebookLabel==='string')document.querySelector('#contactFacebook').textContent=d.contactFacebookLabel;if(typeof d.contactFacebookUrl==='string')document.querySelector('#contactFacebook').href=d.contactFacebookUrl;if(typeof d.copyrightText==='string')document.querySelector('#copyrightText').textContent=d.copyrightText;if(typeof d.logoDataUrl==='string'&&d.logoDataUrl){const logo=document.querySelector('#siteLogo');logo.src=d.logoDataUrl;logo.hidden=false}}catch{}})();
 </script>
 <script>
 function appendTextWithLinks(parent,text){const value=String(text||''),pattern=/https?:\/\/[^\s<>"']+/gi;let last=0,match;while((match=pattern.exec(value))){parent.append(document.createTextNode(value.slice(last,match.index)));const raw=match[0],url=raw.replace(/[.,!?;:]+$/,'');if(url){const link=document.createElement('a');link.href=url;link.textContent=url;link.target='_blank';link.rel='noopener noreferrer';parent.append(link);parent.append(document.createTextNode(raw.slice(url.length)))}else parent.append(document.createTextNode(raw));last=pattern.lastIndex}parent.append(document.createTextNode(value.slice(last)))}

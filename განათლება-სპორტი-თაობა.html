@@ -52,7 +52,7 @@ h2{font-size:1.7rem;margin:0 0 8px;line-height:1.3}
 .opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--card))}
 #expl{margin:14px 0 0;min-height:1.7em}
 footer{background:var(--navy);color:#cfd6ee;padding:32px 0;font-size:.95rem}
-footer a{color:#fff}.list{max-width:42em;padding-left:1.2em}#langBtn{padding:4px 14px;font-size:.9rem}#blog .post{cursor:pointer}dialog{max-width:560px;width:calc(100% - 32px);border:0;border-radius:16px;padding:24px;background:var(--card);color:var(--ink)}dialog::backdrop{background:rgba(6,12,30,.7)}.quiz .btn{margin:12px 8px 0 0}
+footer a{color:#fff}.list{max-width:42em;padding-left:1.2em}#blog .post{cursor:pointer}dialog{max-width:560px;width:calc(100% - 32px);border:0;border-radius:16px;padding:24px;background:var(--card);color:var(--ink)}dialog::backdrop{background:rgba(6,12,30,.7)}.quiz .btn{margin:12px 8px 0 0}
 </style>
 </head>
 <body>
@@ -68,7 +68,7 @@ footer a{color:#fff}.list{max-width:42em;padding-left:1.2em}#langBtn{padding:4px
     <li><a href="#quiz">ტესტები</a></li>
     <li><a href="#contact">კონტაქტი</a></li>
    </ul>
-  </nav><button id="langBtn" class="btn" aria-label="English / ქართული">EN</button>
+  </nav>
  </div>
 </header>
 
@@ -128,16 +128,6 @@ opts.forEach(function(o){o.addEventListener('click',function(){
  again.hidden=false;
 })});
 again.addEventListener('click',function(){done=false;opts.forEach(function(x){x.classList.remove('ok','bad')});ex.textContent='';again.hidden=true});
-var D={"მთავარი":"Home","ჩემ შესახებ":"About me","ბლოგი":"Blog","ნამუშევრები":"Works","რესურსები":"Resources","ტესტები":"Tests","კონტაქტი":"Contact","☰ მენიუ":"☰ Menu","მოძრაობა ბავშვობიდან ცხოვრების წესამდე":"Movement from childhood to a lifestyle","სცადე ტესტი":"Try the test","წაიკითხე ბლოგი":"Read the blog","ბოლო პოსტები":"Latest posts","მინი-ტესტი":"Mini test"};
-var en=false;
-document.getElementById('langBtn').addEventListener('click',function(){
- en=!en;document.documentElement.lang=en?'en':'ka';this.textContent=en?'ქარ':'EN';
- document.querySelectorAll('a,h1,h2,strong,#menuBtn,.hero .btn').forEach(function(e){
-  if(e.children.length)return;
-  if(!e.dataset.ka)e.dataset.ka=e.textContent;
-  e.textContent=(en&&D[e.dataset.ka])?D[e.dataset.ka]:e.dataset.ka;
- });
-});
 (function(){
 var P=["სანიმუშო ტექსტი. გახურება უნდა იყოს მარტივი და მოსწავლის ასაკის შესაფერისი: ჯერ მსუბუქი სირბილი, შემდეგ სახსრების მოძრაობა და ბოლოს რამდენიმე დინამიური სავარჯიშო. ნამდვილ ტექსტს შენ მომაწვდი და ჩავანაცვლებ.","სანიმუშო ტექსტი. რეგულარული მოძრაობა მოსწავლეს ყურადღებასა და განწყობაში ეხმარება. ამ პოსტში შეგიძლია დაწერო, როგორ აქცევ გაკვეთილს საინტერესოდ.","სანიმუშო ტექსტი. სპორტულ დღემდე მნიშვნელოვანია გეგმა: თარიღი, თამაშები, გუნდები და უსაფრთხოების წესები. აქ შენი რეალური გეგმა დაიწერება."];
 var dg=document.createElement('dialog');dg.innerHTML='<h3 id="dh"></h3><p id="dp"></p><button class="btn" id="dc">დახურვა</button>';document.body.appendChild(dg);
